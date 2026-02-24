@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon Globe Virtuel Cesium</title>
+
+<!-- Cesium CSS -->
+<link href="https://cesium.com/downloads/cesiumjs/releases/1.120/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+
+<!-- Ton CSS -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Cesium JS -->
+<script src="https://cesium.com/downloads/cesiumjs/releases/1.120/Build/Cesium/Cesium.js"></script>
+</head>
+
+<body>
+
+<!-- Modal de choix de géométrie -->
+<div id="setupModal">
+  <h2>Choisissez la géométrie du globe</h2>
+
+  <div class="option">
+    <label>
+      <input type="radio" name="geometry" value="sphere" checked>
+      Sphère
+    </label>
+    <div id="sphereParams">
+      Rayon (m) : <input type="number" id="sphereRadius" value="6371000">
+    </div>
+  </div>
+
+  <div class="option">
+    <label>
+      <input type="radio" name="geometry" value="ellipsoid">
+      Ellipsoïde
+    </label>
+    <div id="ellipsoidParams">
+      <select id="ellipsoidPreset">
+        <option value="WGS84">WGS84</option>
+        <option value="GRS80">GRS80</option>
+        <option value="Clarke1866">Clarke1866</option>
+        <option value="Custom">Personnalisé</option>
+      </select>
+      <div id="customEllipsoid">
+        Demi-grand axe (a) : <input type="number" id="a" value="6378137"><br>
+        Demi-petit axe (b) : <input type="number" id="b" value="6356752.314245">
+      </div>
+    </div>
+  </div>
+
+  <button id="launchBtn">Lancer le Globe</button>
+</div>
+
+<div id="cesiumContainer"></div>
+
+<!-- JS -->
+<script src="app.js"></script>
+</body>
+</html>
